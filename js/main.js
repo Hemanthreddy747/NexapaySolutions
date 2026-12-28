@@ -10,6 +10,20 @@
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
 
+      // Smooth scroll for anchor links without slowing down wheel/trackpad scrolling
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          const id = link.getAttribute('href');
+          if (!id || id === '#') return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+          if (history.replaceState) history.replaceState(null, '', id);
+        });
+      });
+
       // Mobile menu
       const menuToggle = document.getElementById('menu-toggle');
       const navLinks = document.getElementById('nav-links');
@@ -643,7 +657,11 @@
           drawConversionLogos();
         }
 
+        let globeVisible = true;
+        let globeRafId = null;
         function animate() {
+          globeRafId = null;
+          if (!globeVisible || document.hidden) return;
           t += 1;
           if (!dragging) {
             targetRotY += autoSpin;
@@ -651,8 +669,20 @@
           rotX += (targetRotX - rotX) * 0.08;
           rotY += (targetRotY - rotY) * 0.08;
           draw();
-          requestAnimationFrame(animate);
+          globeRafId = requestAnimationFrame(animate);
         }
+        function scheduleGlobe() {
+          if (globeRafId === null && globeVisible && !document.hidden) {
+            globeRafId = requestAnimationFrame(animate);
+          }
+        }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            globeVisible = entries[0].isIntersecting;
+            scheduleGlobe();
+          }, { rootMargin: '120px' }).observe(globeWrap);
+        }
+        document.addEventListener('visibilitychange', scheduleGlobe);
 
         // Interaction
         globeWrap.addEventListener('pointerdown', (e) => {
@@ -687,7 +717,7 @@
 
         window.addEventListener('resize', resizeGlobe);
         resizeGlobe();
-        animate();
+        scheduleGlobe();
       }
 
 
@@ -724,70 +754,84 @@
           buildDots();
         }
 
+        let dotsRafId = null;
+        function scheduleDots() {
+          if (dotsRafId !== null) return;
+          dotsRafId = requestAnimationFrame(function () {
+            dotsRafId = null;
+            drawDots();
+          });
+        }
+
         function drawDots() {
           dctx.clearRect(0, 0, dw, dh);
+          const highlighted = [];
+          const maxDist = 160;
+          // Batch static dots into a single path for fast redraws
+          dctx.fillStyle = 'rgba(255,255,255,0.18)';
+          dctx.beginPath();
           for (let i = 0; i < dots.length; i++) {
             const dot = dots[i];
             const dx = dot.x - mouse.x;
             const dy = dot.y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            const maxDist = 160;
-            let radius = 1.2;
-            let alpha = 0.18;
-
-            if (dist < maxDist) {
-              const t = 1 - dist / maxDist;
-              radius = 1.2 + t * 2.6;
-              alpha = 0.18 + t * 0.75;
-              // slight pull toward cursor
-              const pull = t * 4;
-              const ox = (dx / (dist || 1)) * -pull;
-              const oy = (dy / (dist || 1)) * -pull;
-
-              dctx.beginPath();
-              dctx.fillStyle = 'rgba(155, 227, 178,' + alpha.toFixed(3) + ')';
-              dctx.arc(dot.x + ox, dot.y + oy, radius, 0, Math.PI * 2);
-              dctx.fill();
-
-              // connection lines for very close dots
-              if (dist < 70) {
-                dctx.beginPath();
-                dctx.strokeStyle = 'rgba(155,227,178,' + (0.08 * t).toFixed(3) + ')';
-                dctx.lineWidth = 0.8;
-                dctx.moveTo(dot.x + ox, dot.y + oy);
-                dctx.lineTo(mouse.x, mouse.y);
-                dctx.stroke();
-              }
+            if (dx * dx + dy * dy < maxDist * maxDist) {
+              highlighted.push({ x: dot.x, y: dot.y, dx: dx, dy: dy, dist: Math.sqrt(dx * dx + dy * dy) });
             } else {
-              dctx.beginPath();
-              dctx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
-              dctx.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
-              dctx.fill();
+              dctx.moveTo(dot.x + 1.2, dot.y);
+              dctx.arc(dot.x, dot.y, 1.2, 0, Math.PI * 2);
             }
           }
-          requestAnimationFrame(drawDots);
+          dctx.fill();
+
+          // Only dots near the cursor need individual styling
+          for (let i = 0; i < highlighted.length; i++) {
+            const d = highlighted[i];
+            const t = 1 - d.dist / maxDist;
+            const radius = 1.2 + t * 2.6;
+            const alpha = 0.18 + t * 0.75;
+            const pull = t * 4;
+            const ox = (d.dx / (d.dist || 1)) * -pull;
+            const oy = (d.dy / (d.dist || 1)) * -pull;
+            const hx = d.x + ox, hy = d.y + oy;
+            dctx.beginPath();
+            dctx.fillStyle = 'rgba(155, 227, 178,' + alpha.toFixed(3) + ')';
+            dctx.arc(hx, hy, radius, 0, Math.PI * 2);
+            dctx.fill();
+            if (d.dist < 70) {
+              dctx.beginPath();
+              dctx.strokeStyle = 'rgba(155,227,178,' + (0.08 * t).toFixed(3) + ')';
+              dctx.lineWidth = 0.8;
+              dctx.moveTo(hx, hy);
+              dctx.lineTo(mouse.x, mouse.y);
+              dctx.stroke();
+            }
+          }
         }
 
         window.addEventListener('mousemove', function (e) {
           mouse.x = e.clientX;
           mouse.y = e.clientY;
           mouse.active = true;
-        });
+          scheduleDots();
+        }, { passive: true });
         window.addEventListener('mouseleave', function () {
           mouse.x = -9999; mouse.y = -9999; mouse.active = false;
+          scheduleDots();
         });
         window.addEventListener('touchmove', function (e) {
           if (e.touches && e.touches[0]) {
             mouse.x = e.touches[0].clientX;
             mouse.y = e.touches[0].clientY;
             mouse.active = true;
+            scheduleDots();
           }
         }, { passive: true });
         window.addEventListener('touchend', function () {
           mouse.x = -9999; mouse.y = -9999; mouse.active = false;
+          scheduleDots();
         });
 
-        window.addEventListener('resize', resizeDots);
+        window.addEventListener('resize', function () { resizeDots(); scheduleDots(); });
         resizeDots();
-        requestAnimationFrame(drawDots);
+        scheduleDots();
       }
