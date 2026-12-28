@@ -235,11 +235,13 @@
           return false;
         }
         // Grid points
-        for (let lat = -75; lat <= 75; lat += 9) {
-          for (let lon = -180; lon < 180; lon += 9) {
+        let li = 0;
+        for (let lat = -75; lat <= 75; lat += 6, li++) {
+          let lo = 0;
+          for (let lon = -180; lon < 180; lon += 6, lo++) {
             const land = inLand(lat, lon);
-            // keep some ocean points sparse, keep land denser
-            if (land || (Math.abs(lat) % 18 === 0 && Math.abs(lon) % 18 === 0)) {
+            // keep ocean points sparse, keep land denser
+            if (land || (li % 3 === 0 && lo % 3 === 0)) {
               points.push({ lat: lat * Math.PI/180, lon: lon * Math.PI/180, land: land });
             }
           }
@@ -247,7 +249,7 @@
 
         // Network nodes
         const nodes = [];
-        for (let i = 0; i < 90; i++) {
+        for (let i = 0; i < 130; i++) {
           const lat = (Math.random() * 140 - 70);
           const lon = (Math.random() * 360 - 180);
           nodes.push({
