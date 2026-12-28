@@ -1,0 +1,455 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexaPay Solutions - Instant cash against credit card in Bhimavaram. Swipe your credit card and get cash quickly with secure, transparent service. 24/7 available.">
+  <title>NexaPay Solutions | Instant Cash Against Credit Card in Bhimavaram</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <canvas id="bg-dots" class="bg-dots" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="container">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="#home" aria-label="NexaPay Solutions home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 9.5-12H13z"/></svg>
+          </span>
+          <span class="brand-name">Nexa<span>Pay</span></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="tel:9642522333">9642522333</a>
+          <a class="btn btn-primary" href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero hero-globe" aria-label="Introduction">
+      <div class="hero-gridlines" aria-hidden="true"></div>
+      <div class="liquid-shape liquid-a" aria-hidden="true"></div>
+      <div class="liquid-shape liquid-b" aria-hidden="true"></div>
+      <div class="liquid-shape liquid-c" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-globe-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>NexaPay Solutions &bull; Bhimavaram</p>
+
+            <h1 class="hero-title">
+              <span class="hero-title-line">Swipe.</span>
+              <span class="hero-title-line">Secure.</span>
+              <span class="hero-title-line text-silver">Survive.</span>
+            </h1>
+
+            <p class="hero-lead">
+              Convert your <strong style="color:#fff;font-weight:600;">credit card limit into instant cash</strong> through a fast, secure NexaPay process. From swipe to bank transfer &mdash; simple, transparent, and available 24/7.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer">
+                WhatsApp Us
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-outline" href="tel:9642522333">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+                Call 9642522333
+              </a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Key highlights">
+              <div class="metric">
+                <p class="metric-value">24/7</p>
+                <p class="metric-label">Available</p>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric">
+                <p class="metric-value">Instant</p>
+                <p class="metric-label">Cash transfer</p>
+              </div>
+              <div class="metric-divider" aria-hidden="true"></div>
+              <div class="metric">
+                <p class="metric-value">Up to 90%</p>
+                <p class="metric-label">Of card limit</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="globe-stage" aria-label="3D globe showing credit card to cash conversion">
+            <p class="globe-top-label"><span class="globe-top-dot" aria-hidden="true"></span>Credit Card to Cash Conversion</p>
+            <div class="globe-aura" aria-hidden="true"></div>
+            <div class="globe-ring globe-ring-outer" aria-hidden="true"></div>
+            <div class="globe-ring globe-ring-inner" aria-hidden="true"></div>
+
+            <div class="globe-wrap" id="globe-wrap">
+              <canvas id="globe-canvas" width="720" height="720" aria-hidden="true"></canvas>
+              <div class="globe-scan" aria-hidden="true"></div>
+              <div class="globe-core-label" aria-hidden="true">
+                <span class="globe-core-top">NexaPay</span>
+                <span class="globe-core-main">Card <em>&rarr;</em> Cash</span>
+                <span class="globe-core-sub">Secure conversion network</span>
+              </div>
+            </div>
+
+            <div class="conversion-visual" aria-label="Credit card to cash conversion">
+              <div class="conversion-side">
+                <div class="conversion-side-icon card-side-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9h19"/><path d="M7 15h4"/></svg>
+                </div>
+                <div class="conversion-side-text">
+                  <p class="conversion-side-label">Credit Card</p>
+                  <p class="conversion-side-value">Swipe your card</p>
+                </div>
+              </div>
+
+              <div class="conversion-flow" aria-hidden="true">
+                <span class="conversion-flow-line"></span>
+                <span class="conversion-flow-pulse"></span>
+                <span class="conversion-flow-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+                <span class="conversion-flow-line"></span>
+              </div>
+
+              <div class="conversion-side">
+                <div class="conversion-side-icon cash-side-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/><circle cx="12" cy="12" r="2.2"/></svg>
+                </div>
+                <div class="conversion-side-text">
+                  <p class="conversion-side-label">Instant Cash</p>
+                  <p class="conversion-side-value">Get money in bank</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="globe-status" aria-hidden="true">
+              <div class="globe-status-item"><span class="status-pip"></span>Secure channel active</div>
+              <div class="globe-status-item"><span class="status-pip"></span>Conversion live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- WHY CHOOSE / BENEFITS -->
+    <section class="section" id="why-us" aria-label="Why choose NexaPay Solutions">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Why Choose NexaPay Solutions</p>
+          <h2>A smarter way to unlock cash from your credit card.</h2>
+          <p>We help you convert your unused credit card limit into instant cash with a safe, simple, and transparent process.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 9.5-12H13z"/></svg></div>
+            <h3>Instant Cash</h3>
+            <p>Get cash immediately by swiping your credit card at our office. No long waiting.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 5.25-3.4 8.74-8 10-4.6-1.26-8-4.75-8-10V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+            <h3>100% Secure</h3>
+            <p>Safe and confidential transactions with complete documentation and proper verification.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <h3>Competitive Rates</h3>
+            <p>Best rates in the market with transparent pricing and a nominal service charge.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Friendly Staff</h3>
+            <p>Personalized assistance &mdash; we listen to your needs and guide you with care.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 5.88 6.5.94-4.7 4.58 1.1 6.47L12 16.9 6.2 19.87l1.1-6.47L2.6 8.82l6.5-.94L12 2Z"/></svg></div>
+            <h3>Rewards</h3>
+            <p>Achieve milestone benefits and rewards on your card through NexaPay transactions.</p>
+          </article>
+          <article class="benefit-card">
+            <div class="benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <h3>Available 24/7</h3>
+            <p>Spot cash on credit card within minutes. You just make a call &mdash; we handle the rest.</p>
+          </article>
+        </div>
+
+        <div class="story-panel">
+          <div class="story-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 9.5-12H13z"/></svg></div>
+          <p><strong>When you need cash fast,</strong> NexaPay Solutions turns your unused credit card limit into instant cash. Swipe your card with us, complete secure verification, and get cash delivered quickly. No loans. No collateral. Just your existing credit line, unlocked safely. <strong>SWIPE. SECURE. SURVIVE.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services" aria-label="Our services" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Our Services</p>
+          <h2>Credit card to cash services, built for real-life needs.</h2>
+          <p>Weâ€™re the first platform that lets users convert unused credit card limits into instant emergency cash &mdash; no loans, no collateral, just their existing credit line as liquidity.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 9h19"/><path d="M7 15h4"/></svg></div>
+            <h3>Cash Against Credit Card</h3>
+            <p>Get instant cash by swiping your credit card at our office with minimal documentation.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg></div>
+            <h3>Doorstep Service</h3>
+            <p>Your credit line, delivered like pizza. No worries. We knock. You relax.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10 18h4"/></svg></div>
+            <h3>Online Services</h3>
+            <p>Need instant cash? Just call us! Convert your unused credit card limit into real money &mdash; transferred straight to your account in minutes.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div>
+            <h3>Bill Payments</h3>
+            <p>Pay your utility bills, credit card bills, and more to avoid penalties and stay on track.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-label="Frequently asked questions" style="padding-top: 20px;">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="section-header" style="margin-bottom:0;">
+            <p class="section-label">FAQ</p>
+            <h2>Frequently asked questions.</h2>
+            <p>Find answers to common questions about our credit card to cash service.</p>
+            <div style="margin-top: 28px;">
+              <a class="btn btn-outline" href="tel:9642522333">Have a question? Call us</a>
+            </div>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item open">
+              <button class="faq-question" type="button" aria-expanded="true">
+                <span>How does cash against credit card work?</span>
+                <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner">You visit our office with your credit card and valid ID proof. We swipe your card for the required amount, and you receive cash immediately after deducting our nominal service charge.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>What credit cards do you accept?</span>
+                <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner">We accept all major credit cards including Visa, MasterCard, American Express, and Rupay from any Indian bank.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>Is there any limit to the amount I can get?</span>
+                <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner">The amount depends on your credit card limit. Typically, you can get up to 90% of your available credit limit.</div></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question" type="button" aria-expanded="false">
+                <span>What documents do I need to bring?</span>
+                <span class="faq-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></span>
+              </button>
+              <div class="faq-answer"><div class="faq-answer-inner">You need to bring your original credit card, a valid government-issued photo ID (Aadhar, PAN, or Driving License), and your mobile for OTP if required.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" aria-label="Contact us" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-label">Contact Us</p>
+          <h2>Get in touch for immediate financial assistance.</h2>
+          <p>Visit us during business hours or reach out anytime &mdash; weâ€™re available 24/7 for spot cash on credit card.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>Talk to NexaPay</h3>
+            <p>Need cash from your credit card now? Call or WhatsApp us and weâ€™ll guide you through the quickest option.</p>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="tel:9642522333">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg>
+                Call 9642522333
+              </a>
+              <a class="btn btn-outline" href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer">WhatsApp 9493242299</a>
+            </div>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Phone</p>
+                  <div class="contact-row-value phone-list">
+                    <a href="tel:9642522333">9642522333</a>
+                    <a href="tel:9676374479">9676374479</a>
+                    <a href="tel:9493242299">9493242299</a>
+                  </div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" fill="none" opacity="0"/><path d="M22 6 12 13 2 6"/><path d="M2 6v12h20V6"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Email</p>
+                  <p class="contact-row-value"><a href="mailto:Nexapaysolutions@gmail.com">Nexapaysolutions@gmail.com</a></p>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Working Hours</p>
+                  <p class="contact-row-value">24/7 Available</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="socials" aria-label="Social links">
+              <a class="social-link" href="https://www.facebook.com/profile.php?id=61579040462299" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.92 3.78-3.92 1.1 0 2.24.2 2.24.2v2.47H15.2c-1.24 0-1.63.78-1.63 1.58v1.88h2.78l-.44 2.91h-2.34V20A10 10 0 0 0 22 12.06Z"/></svg>
+              </a>
+              <a class="social-link" href="https://www.instagram.com/nexapay_solutions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7Zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3Zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/></svg>
+              </a>
+              <a class="social-link" href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.53 14.96L2.3 21.7l4.86-1.18A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 6.9 12.34l-.2.32.72 2.68-2.75-.67-.3.18a8.1 8.1 0 1 1-4.37-14.85Zm-3.2 3.95c-.22 0-.58.08-.89.41-.3.34-1.17 1.14-1.17 2.78s1.2 3.23 1.37 3.45c.17.22 2.31 3.7 5.72 5.05 2.83 1.12 3.4.9 4.01.84.61-.06 1.97-.8 2.25-1.58.28-.78.28-1.45.2-1.58-.09-.14-.31-.22-.65-.39-.34-.17-1.97-.97-2.28-1.08-.3-.11-.53-.17-.75.17-.22.33-.86 1.08-1.06 1.3-.19.23-.39.25-.73.08-.33-.17-1.42-.52-2.71-1.67-1-.9-1.68-2-1.88-2.34-.2-.33-.02-.51.15-.68.15-.15.34-.39.5-.58.17-.2.23-.34.34-.56.11-.23.06-.42-.03-.59-.08-.17-.75-1.8-1.03-2.47-.27-.65-.54-.56-.75-.56Z"/></svg>
+              </a>
+              <a class="social-link" href="https://www.google.com/maps?cid=12164908148974525699" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-details">
+            <h3>Our Office</h3>
+            <p>Visit us for instant cash against your credit card. Bring your original credit card and a valid photo ID.</p>
+
+            <div class="contact-list">
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Address</p>
+                  <p class="contact-row-value">
+                    1-12-8/1, Juvvalapalem Rd, Adarsh Nagar,<br>
+                    Tammi Raju Nagar, Bhimavaram,<br>
+                    Andhra Pradesh 534204
+                    <br>
+                    <a class="map-link" href="https://www.google.com/maps?cid=12164908148974525699" target="_blank" rel="noopener noreferrer">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                      Open in Google Maps
+                    </a>
+                  </p>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h13A2.5 2.5 0 0 1 21 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="m3 7 9 6 9-6"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Quick Enquiry</p>
+                  <p class="contact-row-value">
+                    <span class="muted">For fast service, call or WhatsApp with your name, amount needed, and service type (Cash Against Credit Card).</span>
+                  </p>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></div>
+                <div>
+                  <p class="contact-row-label">Website</p>
+                  <p class="contact-row-value"><a href="https://nexapay.ccbp.tech/" target="_blank" rel="noopener noreferrer">nexapay.ccbp.tech</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section" id="location" aria-label="Office location map">
+      <div class="container">
+        <div class="map-card">
+          <div class="map-card-header">
+            <div class="map-card-title">
+              <div class="contact-row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h3>Find Us in Bhimavaram</h3>
+                <p>1-12-8/1, Juvvalapalem Rd, Adarsh Nagar, Tammi Raju Nagar, Bhimavaram, Andhra Pradesh 534204</p>
+              </div>
+            </div>
+            <a class="btn btn-outline" href="https://www.google.com/maps?cid=12164908148974525699" target="_blank" rel="noopener noreferrer">
+              Get Directions
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+            </a>
+          </div>
+          <div class="map-frame-wrap">
+            <iframe
+              title="NexaPay Solutions office location in Bhimavaram"
+              src="https://maps.google.com/maps?cid=12164908148974525699&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+            <div class="map-frame-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-minimal">
+        <a class="brand" href="#home" aria-label="NexaPay Solutions home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9 9.5-12H13z"/></svg></span>
+          <span class="brand-name">Nexa<span>Pay</span> Solutions</span>
+        </a>
+
+        <div class="footer-mini-links">
+          <a href="tel:9642522333">9642522333</a>
+          <a href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:Nexapaysolutions@gmail.com">Email</a>
+          <a href="https://www.google.com/maps?cid=12164908148974525699" target="_blank" rel="noopener noreferrer">Location</a>
+        </div>
+
+        <p class="footer-copy">&copy; 2025 NexaPay Solutions. <a href="https://nexapay.ccbp.tech/" target="_blank" rel="noopener noreferrer">nexapay.ccbp.tech</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="whatsapp-float" href="https://wa.me/919493242299" target="_blank" rel="noopener noreferrer" aria-label="Chat with NexaPay on WhatsApp" title="Chat on WhatsApp">
+    <span class="whatsapp-tooltip" aria-hidden="true">Chat on WhatsApp</span>
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 3C9.373 3 4 8.149 4 14.5c0 2.177.646 4.216 1.77 5.954L4.6 27.5l7.25-1.903A12.5 12.5 0 0 0 16 26c6.627 0 12-5.149 12-11.5S22.627 3 16 3zm0 2.2c5.39 0 9.76 4.164 9.76 9.3 0 5.136-4.37 9.3-9.76 9.3-1.47 0-2.862-.31-4.118-.868l-.295-.132-4.3 1.13 1.152-4.032-.192-.313A8.93 8.93 0 0 1 6.24 14.5c0-5.136 4.37-9.3 9.76-9.3zm-3.86 4.72c-.2 0-.525.072-.8.372-.276.3-1.054 1.03-1.054 2.513 0 1.483 1.08 2.915 1.23 3.117.15.202 2.086 3.34 5.153 4.556 2.548 1.01 3.067.81 3.62.759.552-.05 1.78-.726 2.031-1.427.251-.701.251-1.302.176-1.427-.075-.126-.276-.201-.577-.352-.301-.15-1.78-.878-2.056-.978-.276-.1-.477-.15-.678.15-.201.301-.778.979-.954 1.18-.176.202-.351.227-.652.076-.301-.15-1.27-.468-2.42-1.494-.895-.798-1.5-1.783-1.676-2.084-.176-.301-.019-.464.132-.614.136-.135.301-.352.452-.528.15-.176.2-.302.301-.503.1-.201.05-.377-.025-.528-.075-.15-.678-1.632-.929-2.237-.243-.59-.49-.507-.678-.516z"/>
+    </svg>
+  </a>
+  <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
