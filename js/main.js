@@ -1,4 +1,8 @@
-﻿(function () {
+﻿function isLightTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light';
+}
+
+(function () {
       'use strict';
 
       // Header scroll
@@ -9,6 +13,26 @@
       }
       window.addEventListener('scroll', handleScroll, { passive: true });
       handleScroll();
+
+      // Theme toggle
+      const rootEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      function syncThemeToggle() {
+        if (!themeToggle) return;
+        const light = isLightTheme();
+        themeToggle.setAttribute('aria-pressed', String(light));
+        themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+      }
+      syncThemeToggle();
+      if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+          const next = isLightTheme() ? 'dark' : 'light';
+          rootEl.setAttribute('data-theme', next);
+          try { localStorage.setItem('nexapay-theme', next); } catch (e) {}
+          syncThemeToggle();
+          document.dispatchEvent(new CustomEvent('nexapay:themechange', { detail: { theme: next } }));
+        });
+      }
 
       // Smooth scroll for anchor links without slowing down wheel/trackpad scrolling
       document.querySelectorAll('a[href^="#"]').forEach(function (link) {
@@ -320,6 +344,49 @@
         const EMERALD = [155, 227, 178];
         const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
 
+        let lightMode = isLightTheme();
+        function globePalette() {
+          return lightMode ? {
+            sky: [2, 132, 199],
+            emerald: [21, 128, 61],
+            land: [30, 90, 168],
+            ocean: [110, 140, 175],
+            node: [30, 90, 168],
+            grid: 'rgba(30,90,168,0.14)',
+            arcGreen: 'rgba(21,128,61,0.32)',
+            arcBlue: 'rgba(30,90,168,0.26)',
+            partGreen: 'rgba(21,128,61,0.95)',
+            partBlue: 'rgba(30,90,168,0.95)',
+            haloGreen: 'rgba(21,128,61,0.18)',
+            haloBlue: 'rgba(30,90,168,0.14)',
+            flowLine: 'rgba(21,128,61,0.22)',
+            flowDash: 'rgba(30,90,168,0.55)',
+            flowTip: 'rgba(21,128,61,0.92)',
+            source: 'rgba(30,90,168,0.95)',
+            cardLabel: 'rgba(2,132,199,0.95)',
+            cashLabel: 'rgba(21,128,61,0.95)'
+          } : {
+            sky: SKY,
+            emerald: EMERALD,
+            land: [210, 235, 255],
+            ocean: [170, 200, 235],
+            node: [210, 230, 255],
+            grid: 'rgba(180,210,255,0.10)',
+            arcGreen: 'rgba(155,227,178,0.28)',
+            arcBlue: 'rgba(180,210,255,0.22)',
+            partGreen: 'rgba(155,227,178,0.95)',
+            partBlue: 'rgba(220,235,255,0.95)',
+            haloGreen: 'rgba(155,227,178,0.18)',
+            haloBlue: 'rgba(220,235,255,0.12)',
+            flowLine: 'rgba(155,227,178,0.14)',
+            flowDash: 'rgba(210,235,255,0.55)',
+            flowTip: 'rgba(155,227,178,0.9)',
+            source: 'rgba(255,255,255,0.95)',
+            cardLabel: 'rgba(215,235,255,0.85)',
+            cashLabel: 'rgba(155,227,178,0.92)'
+          };
+        }
+
         function roundedRect(x, y, w, h, r) {
           const rr = Math.min(r, w / 2, h / 2);
           ctx.beginPath();
@@ -340,8 +407,8 @@
           ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, Math.PI * 2); ctx.fill();
 
           const disc = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
-          disc.addColorStop(0, 'rgba(34,52,84,0.94)');
-          disc.addColorStop(1, 'rgba(10,18,34,0.96)');
+          disc.addColorStop(0, lightMode ? 'rgba(255,255,255,0.97)' : 'rgba(34,52,84,0.94)');
+          disc.addColorStop(1, lightMode ? 'rgba(226,238,250,0.97)' : 'rgba(10,18,34,0.96)');
           ctx.fillStyle = disc;
           ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
 
@@ -412,14 +479,15 @@
         }
 
         function drawConversionFlow(ax, ay, bx, by, arcHeight) {
+          const P = globePalette();
           const mx = (ax + bx) / 2, my = Math.min(ay, by) - arcHeight;
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(ax, ay);
           ctx.quadraticCurveTo(mx, my, bx, by);
-          ctx.strokeStyle = 'rgba(155,227,178,0.14)';
+          ctx.strokeStyle = P.flowLine;
           ctx.lineWidth = 7; ctx.stroke();
-          ctx.strokeStyle = 'rgba(210,235,255,0.55)';
+          ctx.strokeStyle = P.flowDash;
           ctx.lineWidth = 1.5;
           ctx.setLineDash([5, 6]);
           ctx.lineDashOffset = -t * 0.6;
@@ -430,7 +498,7 @@
           const prev = quadPoint(ax, ay, mx, my, bx, by, 0.84);
           const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
           ctx.translate(tip.x, tip.y); ctx.rotate(ang);
-          ctx.fillStyle = 'rgba(155,227,178,0.9)';
+          ctx.fillStyle = P.flowTip;
           ctx.beginPath();
           ctx.moveTo(0, 0); ctx.lineTo(-9, -4.5); ctx.lineTo(-9, 4.5); ctx.closePath();
           ctx.fill();
@@ -439,7 +507,7 @@
           for (let i = 0; i < 3; i++) {
             const p = (t * 0.008 + i / 3) % 1;
             const q = quadPoint(ax, ay, mx, my, bx, by, p);
-            const col = i % 2 === 0 ? EMERALD : SKY;
+            const col = i % 2 === 0 ? P.emerald : P.sky;
             ctx.fillStyle = rgba(col, 0.95);
             ctx.beginPath(); ctx.arc(q.x, q.y, 2.6, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = rgba(col, 0.18);
@@ -448,6 +516,7 @@
         }
 
         function drawConversionLogos() {
+          const P = globePalette();
           const badgeR = Math.max(20, R * 0.175);
           const iconS = badgeR * 0.82;
           const bob = Math.sin(t * 0.025) * 3;
@@ -456,37 +525,44 @@
 
           drawConversionFlow(cardX + badgeR * 0.7, cardY - badgeR * 0.5, cashX - badgeR * 0.7, cashY - badgeR * 0.5, R * 0.42);
 
-          drawLogoBadge(cardX, cardY, badgeR, SKY, 0);
+          drawLogoBadge(cardX, cardY, badgeR, P.sky, 0);
           drawCardIcon(cardX, cardY, iconS);
-          drawLogoBadge(cashX, cashY, badgeR, EMERALD, 1.6);
+          drawLogoBadge(cashX, cashY, badgeR, P.emerald, 1.6);
           drawCashIcon(cashX, cashY, iconS);
 
           ctx.save();
           ctx.font = '700 ' + Math.max(8, Math.round(badgeR * 0.34)) + 'px "DM Sans", sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-          ctx.fillStyle = 'rgba(215,235,255,0.85)';
+          ctx.fillStyle = P.cardLabel;
           ctx.fillText('CARD', cardX, cardY + badgeR + 8);
-          ctx.fillStyle = 'rgba(155,227,178,0.92)';
+          ctx.fillStyle = P.cashLabel;
           ctx.fillText('CASH', cashX, cashY + badgeR + 8);
           ctx.restore();
         }
 
         function draw() {
           ctx.clearRect(0, 0, W, H);
+          const P = globePalette();
 
           // outer glow
           const glow = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.15);
-          glow.addColorStop(0, 'rgba(120,180,255,0.10)');
-          glow.addColorStop(0.6, 'rgba(60,100,170,0.06)');
+          glow.addColorStop(0, lightMode ? 'rgba(30,90,168,0.12)' : 'rgba(120,180,255,0.10)');
+          glow.addColorStop(0.6, lightMode ? 'rgba(30,90,168,0.05)' : 'rgba(60,100,170,0.06)');
           glow.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = glow;
           ctx.beginPath(); ctx.arc(cx, cy, R * 1.15, 0, Math.PI * 2); ctx.fill();
 
           // sphere base
           const sphereGrad = ctx.createRadialGradient(cx - R*0.35, cy - R*0.35, R*0.2, cx, cy, R);
-          sphereGrad.addColorStop(0, 'rgba(90,130,180,0.35)');
-          sphereGrad.addColorStop(0.45, 'rgba(30,50,80,0.55)');
-          sphereGrad.addColorStop(1, 'rgba(10,18,34,0.95)');
+          if (lightMode) {
+            sphereGrad.addColorStop(0, 'rgba(255,255,255,0.95)');
+            sphereGrad.addColorStop(0.45, 'rgba(212,230,248,0.88)');
+            sphereGrad.addColorStop(1, 'rgba(160,195,230,0.85)');
+          } else {
+            sphereGrad.addColorStop(0, 'rgba(90,130,180,0.35)');
+            sphereGrad.addColorStop(0.45, 'rgba(30,50,80,0.55)');
+            sphereGrad.addColorStop(1, 'rgba(10,18,34,0.95)');
+          }
           ctx.fillStyle = sphereGrad;
           ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
 
@@ -495,7 +571,7 @@
           ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
 
           // latitude/longitude grid
-          ctx.strokeStyle = 'rgba(180,210,255,0.10)';
+          ctx.strokeStyle = P.grid;
           ctx.lineWidth = 0.8;
           // longitudes
           for (let lon = -180; lon < 180; lon += 30) {
@@ -524,11 +600,11 @@
             if (p.z < -0.12) return;
             if (pt.land) {
               const alpha = 0.28 + p.z * 0.55;
-              ctx.fillStyle = 'rgba(210,235,255,' + Math.max(0, Math.min(0.95, alpha)) + ')';
+              ctx.fillStyle = rgba(P.land, Math.max(0, Math.min(0.95, alpha)));
               ctx.fillRect(p.x - 1.1, p.y - 1.1, 2.2, 2.2);
             } else {
               const alpha = 0.05 + p.z * 0.10;
-              ctx.fillStyle = 'rgba(170,200,235,' + Math.max(0, alpha) + ')';
+              ctx.fillStyle = rgba(P.ocean, Math.max(0, alpha));
               ctx.fillRect(p.x - 0.6, p.y - 0.6, 1.2, 1.2);
             }
           });
@@ -539,7 +615,7 @@
             if (p.z < -0.15) return;
             const pulse = 0.6 + Math.sin(t * 0.03 + n.phase) * 0.4;
             const alpha = (0.25 + p.z * 0.55) * pulse;
-            ctx.fillStyle = `rgba(210,230,255,${Math.max(0, alpha)})`;
+            ctx.fillStyle = rgba(P.node, Math.max(0, alpha));
             ctx.beginPath();
             ctx.arc(p.x, p.y, n.size * (0.7 + p.z * 0.3), 0, Math.PI * 2);
             ctx.fill();
@@ -582,7 +658,7 @@
               if (z2 < -0.2) { started = false; continue; }
               if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
             }
-            ctx.strokeStyle = idx % 2 === 0 ? 'rgba(155,227,178,0.28)' : 'rgba(180,210,255,0.22)';
+            ctx.strokeStyle = idx % 2 === 0 ? P.arcGreen : P.arcBlue;
             ctx.lineWidth = 1.2;
             ctx.stroke();
 
@@ -611,9 +687,9 @@
             if (z2 > -0.1) {
               const sx = cx + x2 * R;
               const sy = cy - y2 * R;
-              ctx.fillStyle = idx % 2 === 0 ? 'rgba(155,227,178,0.95)' : 'rgba(220,235,255,0.95)';
+              ctx.fillStyle = idx % 2 === 0 ? P.partGreen : P.partBlue;
               ctx.beginPath(); ctx.arc(sx, sy, 2.4, 0, Math.PI*2); ctx.fill();
-              ctx.fillStyle = idx % 2 === 0 ? 'rgba(155,227,178,0.18)' : 'rgba(220,235,255,0.12)';
+              ctx.fillStyle = idx % 2 === 0 ? P.haloGreen : P.haloBlue;
               ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI*2); ctx.fill();
             }
           });
@@ -621,34 +697,34 @@
           // source point (Bhimavaram approx)
           const src = project(16.5 * Math.PI/180, 81.5 * Math.PI/180, rotX, rotY);
           if (src.z > -0.2) {
-            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.fillStyle = P.source;
             ctx.beginPath(); ctx.arc(src.x, src.y, 3.5, 0, Math.PI*2); ctx.fill();
-            ctx.strokeStyle = 'rgba(155,227,178,0.8)';
+            ctx.strokeStyle = lightMode ? 'rgba(21,128,61,0.85)' : 'rgba(155,227,178,0.8)';
             ctx.lineWidth = 1.5;
             ctx.beginPath(); ctx.arc(src.x, src.y, 8 + Math.sin(t*0.06)*2, 0, Math.PI*2); ctx.stroke();
-            ctx.fillStyle = 'rgba(155,227,168,0.12)';
+            ctx.fillStyle = P.haloGreen;
             ctx.beginPath(); ctx.arc(src.x, src.y, 14 + Math.sin(t*0.06)*2, 0, Math.PI*2); ctx.fill();
           }
 
           ctx.restore();
 
           // sphere rim
-          ctx.strokeStyle = 'rgba(160,200,255,0.22)';
+          ctx.strokeStyle = lightMode ? 'rgba(30,90,168,0.28)' : 'rgba(160,200,255,0.22)';
           ctx.lineWidth = 1.2;
           ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
 
           // subtle highlight rim
           const rim = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
-          rim.addColorStop(0, 'rgba(255,255,255,0.25)');
+          rim.addColorStop(0, lightMode ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.25)');
           rim.addColorStop(0.4, 'rgba(255,255,255,0.0)');
-          rim.addColorStop(1, 'rgba(140,200,255,0.18)');
+          rim.addColorStop(1, lightMode ? 'rgba(30,90,168,0.22)' : 'rgba(140,200,255,0.18)');
           ctx.strokeStyle = rim;
           ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(cx, cy, R + 0.5, 0, Math.PI * 2); ctx.stroke();
 
           // atmosphere
           const atmo = ctx.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.18);
-          atmo.addColorStop(0, 'rgba(120,180,255,0.12)');
+          atmo.addColorStop(0, lightMode ? 'rgba(30,90,168,0.10)' : 'rgba(120,180,255,0.12)');
           atmo.addColorStop(1, 'rgba(120,180,255,0)');
           ctx.fillStyle = atmo;
           ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2); ctx.fill();
@@ -683,6 +759,10 @@
           }, { rootMargin: '120px' }).observe(globeWrap);
         }
         document.addEventListener('visibilitychange', scheduleGlobe);
+        document.addEventListener('nexapay:themechange', function (e) {
+          lightMode = e.detail.theme === 'light';
+          draw();
+        });
 
         // Interaction
         globeWrap.addEventListener('pointerdown', (e) => {
@@ -729,6 +809,7 @@
         let dw = 0, dh = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
         let mouse = { x: -9999, y: -9999, active: false };
         let dots = [];
+        let dotsLight = isLightTheme();
         const spacing = 28;
 
         function buildDots() {
@@ -768,7 +849,7 @@
           const highlighted = [];
           const maxDist = 160;
           // Batch static dots into a single path for fast redraws
-          dctx.fillStyle = 'rgba(255,255,255,0.18)';
+          dctx.fillStyle = dotsLight ? 'rgba(20,33,58,0.14)' : 'rgba(255,255,255,0.18)';
           dctx.beginPath();
           for (let i = 0; i < dots.length; i++) {
             const dot = dots[i];
@@ -794,12 +875,12 @@
             const oy = (d.dy / (d.dist || 1)) * -pull;
             const hx = d.x + ox, hy = d.y + oy;
             dctx.beginPath();
-            dctx.fillStyle = 'rgba(155, 227, 178,' + alpha.toFixed(3) + ')';
+            dctx.fillStyle = dotsLight ? 'rgba(21, 128, 61,' + alpha.toFixed(3) + ')' : 'rgba(155, 227, 178,' + alpha.toFixed(3) + ')';
             dctx.arc(hx, hy, radius, 0, Math.PI * 2);
             dctx.fill();
             if (d.dist < 70) {
               dctx.beginPath();
-              dctx.strokeStyle = 'rgba(155,227,178,' + (0.08 * t).toFixed(3) + ')';
+              dctx.strokeStyle = dotsLight ? 'rgba(21,128,61,' + (0.08 * t).toFixed(3) + ')' : 'rgba(155,227,178,' + (0.08 * t).toFixed(3) + ')';
               dctx.lineWidth = 0.8;
               dctx.moveTo(hx, hy);
               dctx.lineTo(mouse.x, mouse.y);
@@ -828,6 +909,11 @@
         }, { passive: true });
         window.addEventListener('touchend', function () {
           mouse.x = -9999; mouse.y = -9999; mouse.active = false;
+          scheduleDots();
+        });
+
+        document.addEventListener('nexapay:themechange', function (e) {
+          dotsLight = e.detail.theme === 'light';
           scheduleDots();
         });
 
