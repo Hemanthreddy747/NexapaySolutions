@@ -299,6 +299,162 @@
           return { x: cx + x2 * R, y: cy - y2 * R, z: z2, depth: z2 };
         }
 
+        // Card -> Cash conversion logos drawn on the globe canvas
+        const SKY = [56, 189, 248];
+        const EMERALD = [155, 227, 178];
+        const rgba = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+
+        function roundedRect(x, y, w, h, r) {
+          const rr = Math.min(r, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + rr, y);
+          ctx.arcTo(x + w, y, x + w, y + h, rr);
+          ctx.arcTo(x + w, y + h, x, y + h, rr);
+          ctx.arcTo(x, y + h, x, y, rr);
+          ctx.arcTo(x, y, x + w, y, rr);
+          ctx.closePath();
+        }
+
+        function drawLogoBadge(x, y, r, color, phase) {
+          const pulse = 0.5 + 0.5 * Math.sin(t * 0.045 + phase);
+          const halo = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 2.1);
+          halo.addColorStop(0, rgba(color, 0.24 + pulse * 0.10));
+          halo.addColorStop(1, rgba(color, 0));
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(x, y, r * 2.1, 0, Math.PI * 2); ctx.fill();
+
+          const disc = ctx.createLinearGradient(x - r, y - r, x + r, y + r);
+          disc.addColorStop(0, 'rgba(34,52,84,0.94)');
+          disc.addColorStop(1, 'rgba(10,18,34,0.96)');
+          ctx.fillStyle = disc;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+
+          ctx.strokeStyle = rgba(color, 0.55 + pulse * 0.3);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(t * 0.012 + phase);
+          ctx.strokeStyle = rgba(color, 0.35);
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 5]);
+          ctx.beginPath(); ctx.arc(0, 0, r + 5, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawCardIcon(x, y, s) {
+          ctx.save();
+          ctx.translate(x, y);
+          const w = s * 1.32, h = s * 0.9;
+          const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+          g.addColorStop(0, 'rgba(56,189,248,0.96)');
+          g.addColorStop(1, 'rgba(99,102,241,0.92)');
+          roundedRect(-w / 2, -h / 2, w, h, s * 0.14);
+          ctx.fillStyle = g; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = 'rgba(10,18,34,0.55)';
+          ctx.fillRect(-w / 2, -h * 0.22, w, h * 0.2);
+          const chip = s * 0.2;
+          roundedRect(-w * 0.34, h * 0.08, chip, chip * 0.76, s * 0.04);
+          ctx.fillStyle = '#fde68a'; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+          ctx.lineWidth = 1.2;
+          for (let i = 1; i <= 2; i++) {
+            ctx.beginPath();
+            ctx.arc(w * 0.28, h * 0.16, s * 0.08 * i, -0.7, 0.7);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function drawCashIcon(x, y, s) {
+          ctx.save();
+          ctx.translate(x, y);
+          const w = s * 1.42, h = s * 0.86;
+          const g = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+          g.addColorStop(0, 'rgba(155,227,178,0.96)');
+          g.addColorStop(1, 'rgba(52,211,153,0.92)');
+          roundedRect(-w / 2, -h / 2, w, h, s * 0.12);
+          ctx.fillStyle = g; ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1; ctx.stroke();
+          roundedRect(-w / 2 + s * 0.1, -h / 2 + s * 0.09, w - s * 0.2, h - s * 0.18, s * 0.08);
+          ctx.strokeStyle = 'rgba(10,40,28,0.35)'; ctx.stroke();
+          ctx.fillStyle = '#0b2218';
+          ctx.font = '700 ' + Math.round(s * 0.58) + 'px Sora, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('₹', 0, s * 0.03);
+          ctx.restore();
+        }
+
+        function quadPoint(x0, y0, x1, y1, x2, y2, p) {
+          const m = 1 - p;
+          return {
+            x: m * m * x0 + 2 * m * p * x1 + p * p * x2,
+            y: m * m * y0 + 2 * m * p * y1 + p * p * y2
+          };
+        }
+
+        function drawConversionFlow(ax, ay, bx, by, arcHeight) {
+          const mx = (ax + bx) / 2, my = Math.min(ay, by) - arcHeight;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(ax, ay);
+          ctx.quadraticCurveTo(mx, my, bx, by);
+          ctx.strokeStyle = 'rgba(155,227,178,0.14)';
+          ctx.lineWidth = 7; ctx.stroke();
+          ctx.strokeStyle = 'rgba(210,235,255,0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([5, 6]);
+          ctx.lineDashOffset = -t * 0.6;
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const tip = quadPoint(ax, ay, mx, my, bx, by, 0.9);
+          const prev = quadPoint(ax, ay, mx, my, bx, by, 0.84);
+          const ang = Math.atan2(tip.y - prev.y, tip.x - prev.x);
+          ctx.translate(tip.x, tip.y); ctx.rotate(ang);
+          ctx.fillStyle = 'rgba(155,227,178,0.9)';
+          ctx.beginPath();
+          ctx.moveTo(0, 0); ctx.lineTo(-9, -4.5); ctx.lineTo(-9, 4.5); ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          for (let i = 0; i < 3; i++) {
+            const p = (t * 0.008 + i / 3) % 1;
+            const q = quadPoint(ax, ay, mx, my, bx, by, p);
+            const col = i % 2 === 0 ? EMERALD : SKY;
+            ctx.fillStyle = rgba(col, 0.95);
+            ctx.beginPath(); ctx.arc(q.x, q.y, 2.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = rgba(col, 0.18);
+            ctx.beginPath(); ctx.arc(q.x, q.y, 7, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        function drawConversionLogos() {
+          const badgeR = Math.max(20, R * 0.175);
+          const iconS = badgeR * 0.82;
+          const bob = Math.sin(t * 0.025) * 3;
+          const cardX = cx - R * 0.93, cardY = cy - R * 0.56 + bob;
+          const cashX = cx + R * 0.93, cashY = cy - R * 0.56 - bob;
+
+          drawConversionFlow(cardX + badgeR * 0.7, cardY - badgeR * 0.5, cashX - badgeR * 0.7, cashY - badgeR * 0.5, R * 0.42);
+
+          drawLogoBadge(cardX, cardY, badgeR, SKY, 0);
+          drawCardIcon(cardX, cardY, iconS);
+          drawLogoBadge(cashX, cashY, badgeR, EMERALD, 1.6);
+          drawCashIcon(cashX, cashY, iconS);
+
+          ctx.save();
+          ctx.font = '700 ' + Math.max(8, Math.round(badgeR * 0.34)) + 'px "DM Sans", sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+          ctx.fillStyle = 'rgba(215,235,255,0.85)';
+          ctx.fillText('CARD', cardX, cardY + badgeR + 8);
+          ctx.fillStyle = 'rgba(155,227,178,0.92)';
+          ctx.fillText('CASH', cashX, cashY + badgeR + 8);
+          ctx.restore();
+        }
+
         function draw() {
           ctx.clearRect(0, 0, W, H);
 
@@ -480,6 +636,9 @@
           atmo.addColorStop(1, 'rgba(120,180,255,0)');
           ctx.fillStyle = atmo;
           ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2); ctx.fill();
+
+          // Card -> Cash conversion logos
+          drawConversionLogos();
         }
 
         function animate() {

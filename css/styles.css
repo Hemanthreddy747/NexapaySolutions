@@ -2926,7 +2926,7 @@ button {
   margin: 0 auto 20px;
 }
 
-.globe-stage > .hero-conversion-banner {
+.globe-stage>.hero-conversion-banner {
   position: absolute;
   top: 0;
   left: 50%;
@@ -5122,7 +5122,7 @@ button {
   }
 
   .globe-core-label {
-    bottom: 12%;
+    bottom: 16%;
     padding: 8px 12px;
   }
 
