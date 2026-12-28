@@ -135,6 +135,7 @@
       const screenCardAmount = document.getElementById('screen-card-amount');
       const screenCashAmount = document.getElementById('screen-cash-amount');
       const floatCashAmount = document.getElementById('float-cash-amount');
+      const processCashAmount = document.getElementById('process-cash-amount');
 
       function formatINR(num) { return Number(num).toLocaleString('en-IN'); }
       function updateConversion() {
@@ -152,6 +153,7 @@
         if (screenCardAmount) screenCardAmount.textContent = formatINR(amount);
         if (screenCashAmount) screenCashAmount.textContent = formatINR(receive);
         if (floatCashAmount) floatCashAmount.textContent = formatINR(receive);
+        if (processCashAmount) processCashAmount.textContent = formatINR(receive);
         const min = parseFloat(slider.min);
         const max = parseFloat(slider.max);
         const pct = ((amount - min) / (max - min)) * 100;
