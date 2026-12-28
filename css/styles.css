@@ -2518,19 +2518,15 @@ button {
   margin-top: 26px;
 }
 
-.socials .social-link:nth-child(1) {
-  --social-rgb: 59, 130, 246;
+.socials .social-link.social-instagram {
+  --social-rgb: 214, 41, 118;
 }
 
-.socials .social-link:nth-child(2) {
-  --social-rgb: 236, 72, 153;
-}
-
-.socials .social-link:nth-child(3) {
+.socials .social-link.social-whatsapp {
   --social-rgb: 37, 211, 102;
 }
 
-.socials .social-link:nth-child(4) {
+.socials .social-link.social-maps {
   --social-rgb: 251, 113, 133;
 }
 
