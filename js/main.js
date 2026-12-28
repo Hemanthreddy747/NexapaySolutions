@@ -192,7 +192,8 @@
         function resizeGlobe() {
           const rect = globeWrap.getBoundingClientRect();
           const size = Math.floor(Math.min(rect.width, rect.height));
-          W = size; H = size; cx = W / 2; cy = H / 2; R = size * 0.36;
+          const isMobile = window.innerWidth <= 767;
+          W = size; H = size; cx = W / 2; cy = H / 2; R = size * (isMobile ? 0.42 : 0.36);
           globeCanvas.width = Math.floor(size * DPR);
           globeCanvas.height = Math.floor(size * DPR);
           globeCanvas.style.width = size + 'px';
