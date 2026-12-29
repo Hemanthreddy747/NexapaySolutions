@@ -5574,6 +5574,30 @@ html[data-theme="light"] .hero-lead-strong {
   color: #1e5aa8;
 }
 
+html[data-theme="light"] .hero-highlight {
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.10), rgba(30, 90, 168, 0.08));
+  border-color: rgba(21, 128, 61, 0.28);
+  box-shadow: 0 10px 24px rgba(20, 33, 58, 0.08);
+}
+
+html[data-theme="light"] .hero-highlight-methods {
+  color: #1f3f63;
+}
+
+html[data-theme="light"] .hero-note {
+  background: rgba(245, 158, 11, 0.10);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #6a4a12;
+}
+
+html[data-theme="light"] .hero-note svg {
+  color: #b45309;
+}
+
+html[data-theme="light"] .hero-note strong {
+  color: #8a4b00;
+}
+
 html[data-theme="light"] .location-badge {
   color: #475569;
   background: rgba(255, 255, 255, 0.7);
