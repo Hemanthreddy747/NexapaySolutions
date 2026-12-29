@@ -4,8 +4,8 @@ Instant cash against credit card in Bhimavaram. Swipe your credit card and get c
 
 **Website:** https://nexapaysolutions.com  
 **Email:** nexapaysolutions@gmail.com  
-**Phone:** 9642522333, 9676374479, 9493242299  
-**WhatsApp:** https://wa.me/919493242299
+**Phone:** 9642522333  
+**WhatsApp:** 9493242299 (https://wa.me/919493242299)
 
 ## Files
 
