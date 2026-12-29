@@ -19,5 +19,5 @@ Instant cash against credit card in Bhimavaram. Swipe your credit card and get c
 Static site hosted on Cloudflare (Workers static assets), project `nexapaysolutions`.
 
 ```bash
-wrangler deploy <site-directory> --name nexapaysolutions
+wrangler deploy --assets . --name nexapaysolutions --compatibility-date 2026-11-19
 ```
