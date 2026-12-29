@@ -795,9 +795,15 @@
           // don't hard-set rotY so auto spin continues; just nudge
         });
 
-        window.addEventListener('resize', resizeGlobe);
+        window.addEventListener('resize', function () { resizeGlobe(); draw(); });
         resizeGlobe();
-        scheduleGlobe();
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduceMotion) {
+          autoSpin = 0;
+          draw();
+        } else {
+          scheduleGlobe();
+        }
       }
 
 
@@ -806,11 +812,11 @@
       const bgDots = document.getElementById('bg-dots');
       if (bgDots) {
         const dctx = bgDots.getContext('2d');
-        let dw = 0, dh = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let dw = 0, dh = 0, dpr = 1;
         let mouse = { x: -9999, y: -9999, active: false };
         let dots = [];
         let dotsLight = isLightTheme();
-        const spacing = 28;
+        const spacing = window.innerWidth < 768 ? 40 : 32;
 
         function buildDots() {
           dots = [];
@@ -826,7 +832,7 @@
         function resizeDots() {
           dw = window.innerWidth;
           dh = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dpr = 1;
           bgDots.width = Math.floor(dw * dpr);
           bgDots.height = Math.floor(dh * dpr);
           bgDots.style.width = dw + 'px';

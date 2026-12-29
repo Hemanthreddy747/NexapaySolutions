@@ -1935,6 +1935,8 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
   padding: 92px 0;
   position: relative;
   z-index: 1;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 900px;
 }
 
 .section,
@@ -2757,6 +2759,8 @@ html[data-theme="light"] .theme-toggle .theme-icon-moon {
   padding: 0 0 92px;
   position: relative;
   z-index: 1;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
 }
 
 .map-card {
@@ -6075,4 +6079,15 @@ html[data-theme="light"] .whatsapp-tooltip {
   color: #14213a;
   border-color: rgba(20, 33, 58, 0.12);
   box-shadow: 0 10px 30px rgba(20, 33, 58, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
